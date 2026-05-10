@@ -1,225 +1,47 @@
-
-<h2 class="sr-only">台灣主動式ETF績效排行比較，包含2025全年與2026年迄今兩個時期</h2>
-<style>
-  .wrap { font-family: var(--font-sans); padding: 1rem 0; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 1.25rem; }
-  .tab { padding: 6px 16px; font-size: 13px; font-weight: 500; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); cursor: pointer; color: var(--color-text-secondary); background: transparent; }
-  .tab.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
-  .panel { display: none; }
-  .panel.active { display: block; }
-  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 1.25rem; }
-  .mc { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.75rem 1rem; }
-  .mc-label { font-size: 11px; color: var(--color-text-secondary); margin: 0 0 3px; }
-  .mc-value { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
-  .mc-sub { font-size: 11px; color: var(--color-text-tertiary); margin: 2px 0 0; }
-  .chart-box { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1rem; }
-  .ct { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 12px; }
-  .note { font-size: 11px; color: var(--color-text-tertiary); margin: 10px 0 0; }
-  .badge { display:inline-block; font-size:10px; padding:2px 8px; border-radius:10px; font-weight:500; }
-  .badge-win { background:#EAF3DE; color:#27500A; }
-  .badge-ref { background:#E6F1FB; color:#0C447C; }
-  .badge-lose { background:#FCEBEB; color:#791F1F; }
-</style>
-
-<div class="wrap">
-  <div class="tabs">
-    <button class="tab active" onclick="switchTab('y2026')">2026年迄今</button>
-    <button class="tab" onclick="switchTab('y2025')">2025全年</button>
-  </div>
-
-  <div id="y2026" class="panel active">
-    <div class="metrics">
-      <div class="mc">
-        <p class="mc-label">00981A 2026迄今報酬</p>
-        <p class="mc-value" style="color:#3266ad;">+36.78%</p>
-        <p class="mc-sub">排名第4（成長型）</p>
-      </div>
-      <div class="mc">
-        <p class="mc-label">勝過 00981A 的檔數</p>
-        <p class="mc-value">3 檔</p>
-        <p class="mc-sub">同類成長型 ETF</p>
-      </div>
-      <div class="mc">
-        <p class="mc-label">同期 0050</p>
-        <p class="mc-value" style="color:var(--color-text-secondary);">~15%</p>
-        <p class="mc-sub">00981A 超額 +21.78%</p>
-      </div>
-    </div>
-    <div class="chart-box">
-      <p class="ct">2026年迄今績效排行（成長型台股主動 ETF）</p>
-      <div style="position:relative;height:320px;">
-        <canvas id="chart2026" role="img" aria-label="2026年主動ETF績效水平條形圖">00992A 42.95%、00994A 41%、00987A 38.08%、00981A 36.78%、00995A 33%、00991A 32.66%、00993A 15%</canvas>
-      </div>
-      <p class="note">資料來源：CMoney、旺得富，截至2026年4月中旬。成長型ETF，不含高息策略型（00984A、00400A、00401A）。</p>
-    </div>
-  </div>
-
-  <div id="y2025" class="panel">
-    <div class="metrics">
-      <div class="mc">
-        <p class="mc-label">00981A 2025全年報酬</p>
-        <p class="mc-value" style="color:#3266ad;">+70.98%</p>
-        <p class="mc-sub">台股主動 ETF 第一</p>
-      </div>
-      <div class="mc">
-        <p class="mc-label">勝過 00981A 的 ETF</p>
-        <p class="mc-value">1 檔</p>
-        <p class="mc-sub">復華中國5G 00877</p>
-      </div>
-      <div class="mc">
-        <p class="mc-label">同期 0050</p>
-        <p class="mc-value" style="color:var(--color-text-secondary);">+36.87%</p>
-        <p class="mc-sub">00981A 超額 +34.11%</p>
-      </div>
-    </div>
-    <div class="chart-box">
-      <p class="ct">2025全年績效排行（含所有ETF類型比較）</p>
-      <div style="position:relative;height:260px;">
-        <canvas id="chart2025" role="img" aria-label="2025全年ETF績效水平條形圖">00877 97.43%、00981A 70.98%、大盤 26.85%、0050 36.87%</canvas>
-      </div>
-      <p class="note">資料來源：CMoney，2025全年（00981A 於5月底掛牌，以掛牌後7個月計）。</p>
-    </div>
-  </div>
-
-  <div class="chart-box">
-    <p class="ct">勝過 00981A 的 ETF — 核心比較</p>
-    <table style="width:100%;border-collapse:collapse;font-size:12px;">
-      <thead>
-        <tr style="border-bottom:0.5px solid var(--color-border-tertiary);">
-          <th style="text-align:left;padding:6px 8px;font-size:11px;color:var(--color-text-secondary);font-weight:500;">代碼</th>
-          <th style="text-align:left;padding:6px 8px;font-size:11px;color:var(--color-text-secondary);font-weight:500;">名稱</th>
-          <th style="text-align:right;padding:6px 8px;font-size:11px;color:var(--color-text-secondary);font-weight:500;">2026迄今</th>
-          <th style="text-align:right;padding:6px 8px;font-size:11px;color:var(--color-text-secondary);font-weight:500;">vs 00981A</th>
-          <th style="text-align:center;padding:6px 8px;font-size:11px;color:var(--color-text-secondary);font-weight:500;">狀態</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="border-bottom:0.5px solid var(--color-border-tertiary);">
-          <td style="padding:7px 8px;font-family:var(--font-mono);font-size:11px;">00992A</td>
-          <td style="padding:7px 8px;font-weight:500;">主動群益科技創新</td>
-          <td style="padding:7px 8px;text-align:right;font-weight:500;color:#27500A;">+42.95%</td>
-          <td style="padding:7px 8px;text-align:right;color:#27500A;">+6.17%</td>
-          <td style="padding:7px 8px;text-align:center;"><span class="badge badge-win">領先</span></td>
-        </tr>
-        <tr style="border-bottom:0.5px solid var(--color-border-tertiary);">
-          <td style="padding:7px 8px;font-family:var(--font-mono);font-size:11px;">00994A</td>
-          <td style="padding:7px 8px;font-weight:500;">主動第一金台股優</td>
-          <td style="padding:7px 8px;text-align:right;font-weight:500;color:#27500A;">+41.00%</td>
-          <td style="padding:7px 8px;text-align:right;color:#27500A;">+4.22%</td>
-          <td style="padding:7px 8px;text-align:center;"><span class="badge badge-win">領先</span></td>
-        </tr>
-        <tr style="border-bottom:0.5px solid var(--color-border-tertiary);">
-          <td style="padding:7px 8px;font-family:var(--font-mono);font-size:11px;">00987A</td>
-          <td style="padding:7px 8px;font-weight:500;">主動台新優勢成長</td>
-          <td style="padding:7px 8px;text-align:right;font-weight:500;color:#27500A;">+38.08%</td>
-          <td style="padding:7px 8px;text-align:right;color:#27500A;">+1.30%</td>
-          <td style="padding:7px 8px;text-align:center;"><span class="badge badge-win">領先</span></td>
-        </tr>
-        <tr style="border-bottom:0.5px solid var(--color-border-tertiary); background:var(--color-background-info);">
-          <td style="padding:7px 8px;font-family:var(--font-mono);font-size:11px;font-weight:500;">00981A</td>
-          <td style="padding:7px 8px;font-weight:500;">主動統一台股增長</td>
-          <td style="padding:7px 8px;text-align:right;font-weight:500;color:var(--color-text-info);">+36.78%</td>
-          <td style="padding:7px 8px;text-align:right;color:var(--color-text-info);">基準</td>
-          <td style="padding:7px 8px;text-align:center;"><span class="badge badge-ref">基準</span></td>
-        </tr>
-        <tr style="border-bottom:0.5px solid var(--color-border-tertiary);">
-          <td style="padding:7px 8px;font-family:var(--font-mono);font-size:11px;">00995A</td>
-          <td style="padding:7px 8px;">主動中信台灣卓越</td>
-          <td style="padding:7px 8px;text-align:right;color:var(--color-text-secondary);">+33.00%</td>
-          <td style="padding:7px 8px;text-align:right;color:var(--color-text-secondary);">-3.78%</td>
-          <td style="padding:7px 8px;text-align:center;"><span class="badge badge-lose">落後</span></td>
-        </tr>
-        <tr style="border-bottom:0.5px solid var(--color-border-tertiary);">
-          <td style="padding:7px 8px;font-family:var(--font-mono);font-size:11px;">00991A</td>
-          <td style="padding:7px 8px;">主動復華未來50</td>
-          <td style="padding:7px 8px;text-align:right;color:var(--color-text-secondary);">+32.66%</td>
-          <td style="padding:7px 8px;text-align:right;color:var(--color-text-secondary);">-4.12%</td>
-          <td style="padding:7px 8px;text-align:center;"><span class="badge badge-lose">落後</span></td>
-        </tr>
-        <tr>
-          <td style="padding:7px 8px;font-family:var(--font-mono);font-size:11px;">00993A</td>
-          <td style="padding:7px 8px;">主動安聯台灣</td>
-          <td style="padding:7px 8px;text-align:right;color:var(--color-text-secondary);">+15.00%</td>
-          <td style="padding:7px 8px;text-align:right;color:var(--color-text-secondary);">-21.78%</td>
-          <td style="padding:7px 8px;text-align:center;"><span class="badge badge-lose">落後</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-<script>
-function switchTab(id) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  event.target.classList.add('active');
-}
-
-const data2026 = {
-  labels: ['00993A 安聯台灣', '00991A 復華未來50', '00995A 中信台灣卓越', '00981A 統一台股增長', '00987A 台新優勢成長', '00994A 第一金台股優', '00992A 群益科技創新'],
-  values: [15.00, 32.66, 33.00, 36.78, 38.08, 41.00, 42.95],
-  colors: ['#B4B2A9','#B4B2A9','#B4B2A9','#3266ad','#5DCAA5','#5DCAA5','#5DCAA5']
-};
-
-new Chart(document.getElementById('chart2026'), {
-  type: 'bar',
-  data: {
-    labels: data2026.labels,
-    datasets: [{
-      label: '報酬率%',
-      data: data2026.values,
-      backgroundColor: data2026.colors,
-      borderWidth: 0,
-      borderRadius: 3,
-    }]
-  },
-  options: {
-    indexAxis: 'y',
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: { callbacks: { label: ctx => ` +${ctx.parsed.x.toFixed(2)}%` } }
-    },
-    scales: {
-      x: {
-        ticks: { callback: v => '+' + v + '%', font: { size: 11 } },
-        grid: { color: 'rgba(128,128,128,0.1)' }
-      },
-      y: { ticks: { font: { size: 11 } }, grid: { display: false } }
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub 連接測試</title>
+  <style>
+    body {
+      align-items: center;
+      background: #f6f8fa;
+      color: #1f2328;
+      display: flex;
+      font-family: "Microsoft JhengHei", system-ui, sans-serif;
+      justify-content: center;
+      margin: 0;
+      min-height: 100vh;
     }
-  }
-});
 
-new Chart(document.getElementById('chart2025'), {
-  type: 'bar',
-  data: {
-    labels: ['0050 大盤型', '大盤指數', '00981A 台股增長', '00877 中國5G'],
-    datasets: [{
-      label: '2025全年報酬率',
-      data: [36.87, 26.85, 70.98, 97.43],
-      backgroundColor: ['#B4B2A9', '#D3D1C7', '#3266ad', '#E24B4A'],
-      borderWidth: 0,
-      borderRadius: 3,
-    }]
-  },
-  options: {
-    indexAxis: 'y',
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.x.toFixed(2)}%` } }
-    },
-    scales: {
-      x: {
-        ticks: { callback: v => v + '%', font: { size: 11 } },
-        grid: { color: 'rgba(128,128,128,0.1)' }
-      },
-      y: { ticks: { font: { size: 11 } }, grid: { display: false } }
+    main {
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(140, 149, 159, 0.2);
+      max-width: 560px;
+      padding: 32px;
+      text-align: center;
     }
-  }
-});
-</script>
+
+    h1 {
+      font-size: 28px;
+      margin: 0 0 12px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.7;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hello, GitHub 連接成功</h1>
+    <p>這是 Codex 依照 Markdown 流程建立、提交、推送並部署到 GitHub Pages 的測試頁。</p>
+  </main>
+</body>
+</html>
